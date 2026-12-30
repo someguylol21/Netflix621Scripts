@@ -2305,6 +2305,7 @@ local function stopanim()
 		sound.TimePosition = 0
 		sound.SoundId = customasset('Dances/xav.mp3')
 		sound.Volume = 0.75
+		if not getgenv().DisableSound then sound:Play() end
 	else
 		sound:Stop()
 	end
