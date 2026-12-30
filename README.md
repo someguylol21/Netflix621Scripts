@@ -101,7 +101,7 @@ getgenv().DisableOxide = true -- bypasses adonis anti-cheat
 --getgenv().KrystalDanceRunning = false -- use if the script set this variable to true yet did nothing
 getgenv().DisableSound = false
 getgenv().DisableHeadFollow = true
-loadstring(game:HttpGet("https://raw.githubusercontent.com/someguylol21/Netflix621Scripts/refs/heads/main/KrystalDanceEpicified.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/someguylol21/Netflix621Scripts/refs/heads/main/KrystalDanceV3.lua"))()
 ```
 
 # Krystal Dance V3
