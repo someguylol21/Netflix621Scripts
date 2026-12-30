@@ -349,7 +349,11 @@ local function setupUI()
 
 	ExitBtn.MouseButton1Click:Connect(function()
 		cleanupEmotes()
-		game.Players.LocalPlayer.Character.Humanoid.Health = 0
+		local exitCharacter = game.Players.LocalPlayer.Character
+		local exitHumanoid = exitCharacter and exitCharacter:FindFirstChildOfClass("Humanoid")
+		if exitHumanoid then
+			exitHumanoid.Health = 0
+		end
 	end)
 	DevButton.MouseButton1Click:Connect(function()
 		devModeOn = not devModeOn
@@ -3541,6 +3545,7 @@ end)
 end
 
 moveDirectionUpdate = function()
+	if not character or not character.Parent then return end
 	if character.Humanoid.Sit == false then
 		if (CurrentPlrStatus == PlayerStatus.Dancing) then return end
 		if humanoid.MoveDirection == Vector3.zero and not (CurrentPlrStatus == PlayerStatus.Idle) then
