@@ -98,7 +98,9 @@ getgenv().AutoPlayEmoteOnUI = true -- instead of you having to stop and start an
 getgenv().AutoPlayEmoteOnKeybind = true
 getgenv().FallbackEmoteSound = 'egypt.mp3'
 getgenv().DisableOxide = true -- bypasses adonis anti-cheat
---getgenv().KrystalDanceRunning = false -- use if you cant execute the script (ONLY ONCE)
+--getgenv().KrystalDanceRunning = false -- use if the script set this variable to true yet did nothing
+getgenv().DisableSound = false
+getgenv().DisableHeadFollow = true
 loadstring(game:HttpGet("https://raw.githubusercontent.com/someguylol21/Netflix621Scripts/refs/heads/main/KrystalDanceEpicified.lua"))()
 ```
 
