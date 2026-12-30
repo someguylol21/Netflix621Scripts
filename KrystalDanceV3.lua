@@ -2361,14 +2361,19 @@ end
 local mode = 1
 
 local currentButtonCagerory = 0
-TextBoxSearch:GetPropertyChangedSignal("Text"):Connect(function()
-	local searchText = TextBoxSearch.Text
-
+local function clearEmoteButtons()
 	for i,v in pairs(ScrollingFrame:GetChildren()) do
 		if v:IsA("TextButton") then
+			v.Parent = nil
 			v:Destroy()
 		end
 	end
+end
+
+TextBoxSearch:GetPropertyChangedSignal("Text"):Connect(function()
+	local searchText = TextBoxSearch.Text
+
+	clearEmoteButtons()
 
 	if currentButtonCagerory == 0 then
 		--targetCategory = full
@@ -2461,11 +2466,7 @@ TextBoxSearch:GetPropertyChangedSignal("Text"):Connect(function()
 	end
 end)
 CustomR15Btn.MouseButton1Click:Connect(function() 
-	for i,v in pairs(ScrollingFrame:GetChildren()) do
-		if v:IsA("TextButton") then
-			v:Destroy()
-		end
-	end
+	clearEmoteButtons()
 
 	for i,v in pairs(r15UGC) do
 		local btn = ScrollingFrame.Temp.Template:Clone()
@@ -2480,11 +2481,7 @@ CustomR15Btn.MouseButton1Click:Connect(function()
 	currentButtonCagerory = 1
 end)
 R6Btn.MouseButton1Click:Connect(function() 
-	for i,v in pairs(ScrollingFrame:GetChildren()) do
-		if v:IsA("TextButton") then
-			v:Destroy()
-		end
-	end
+	clearEmoteButtons()
 
 	for i,v in pairs(full:GetChildren()) do
 		local coolThingyThing = idToEmote[tonumber(v.Name)]
@@ -2528,11 +2525,7 @@ R6Btn.MouseButton1Click:Connect(function()
 	currentButtonCagerory = 0
 end)
 CustomR6Btn.MouseButton1Click:Connect(function() 
-	for i,v in pairs(ScrollingFrame:GetChildren()) do
-		if v:IsA("TextButton") then
-			v:Destroy()
-		end
-	end
+	clearEmoteButtons()
 
 	for i,v in pairs(thirdThingFull:GetChildren()) do
 		local btn = ScrollingFrame.Temp.Template:Clone()
@@ -3592,11 +3585,11 @@ cleanupEmotes = function()
 	if moveDirectionConnection then moveDirectionConnection:Disconnect() end
 	if retargetConn then retargetConn:Disconnect() end
 	if ghostUpdateConn then ghostUpdateConn:Disconnect() end
-	if ghostRig then ghostRig:Destroy() end
-	if EmoteUI then EmoteUI:Destroy() end
 	if INPUTLOOPConnection then INPUTLOOPConnection:Disconnect() end
 	stopanim()
 	stopRetarget()
+	if ghostRig then ghostRig:Destroy() end
+	if EmoteUI then EmoteUI:Destroy() end
 	if sound then sound:Destroy() end
 	getgenv().KrystalDanceRunning = false
 	if humDiedConnection then humDiedConnection:Disconnect() end
