@@ -103,9 +103,3 @@ getgenv().DisableSound = false
 getgenv().DisableHeadFollow = true
 loadstring(game:HttpGet("https://raw.githubusercontent.com/someguylol21/Netflix621Scripts/refs/heads/main/KrystalDanceV3.lua"))()
 ```
-
-# Krystal Dance V3
-Original, Fixed + Improved, MrY7zz
-```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/someguylol21/Netflix621Scripts/refs/heads/main/KrystalDanceV3.lua"))()
-```
